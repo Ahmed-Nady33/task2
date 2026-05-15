@@ -1,47 +1,186 @@
 ﻿
-// Prices and tax
-int smallCarpetPrice = 250;
-int largeCarpetPrice = 350;
-double taxRate = .14;
+List<int> numbers = new List<int>();
 
-// Title
-Console.WriteLine("Islam's Carpet Cleaning Service");
-Console.WriteLine("----------------------------------");
-Console.WriteLine("Charges:");
-Console.WriteLine("$250 per small carpet");
-Console.WriteLine("$350 per large carpet");
-Console.WriteLine("Sales tax rate is 14%");
-Console.WriteLine("Estimates are valid for 30 days");
-Console.WriteLine();
+char choice;
 
-// User Input
-Console.Write("Number of small carpets: ");
-int smallCarpets = Convert.ToInt16(Console.ReadLine());
+do
+{
+    Console.Clear();
 
-Console.Write("Number of large carpets: ");
-int largeCarpets = Convert.ToInt16(Console.ReadLine());
+    Console.WriteLine("P - Print numbers");
+    Console.WriteLine("A - Add a number");
+    Console.WriteLine("M - Display mean of the numbers");
+    Console.WriteLine("S - Display the smallest number");
+    Console.WriteLine("L - Display the largest number");
+    Console.WriteLine("F - Find a number");
+    Console.WriteLine("C - Clear the whole list");
+    Console.WriteLine("Q - Quit");
 
-// Calculations
+    Console.Write("\nEnter your choice: ");
 
-int totalPriceSmall = (smallCarpets * smallCarpetPrice);
-int totalPriceLarge = (largeCarpets * largeCarpetPrice);
-int cost = (smallCarpets * smallCarpetPrice) +
-           (largeCarpets * largeCarpetPrice);
+    choice = Convert.ToChar(Console.ReadLine().ToUpper());
 
-double tax = cost * taxRate;
-double totalEstimate = cost + tax;
+    switch (choice)
+    {
+        case 'P':
 
-// Result
+            if (numbers.Count == 0)
+            {
+                Console.WriteLine("[] - The list is empty");
+            }
+            else
+            {
+                Console.Write("[ ");
 
-Console.WriteLine("Estimate for carpet cleaning service");
-Console.WriteLine("--------------------------------------");
-Console.WriteLine($"Number of small carpets: {smallCarpets}");
-Console.WriteLine($"Number of large carpets: {largeCarpets}");
-Console.WriteLine($"Price per small carpets: ${totalPriceSmall}");
-Console.WriteLine($"Price per large carpets: ${totalPriceLarge}");
-Console.WriteLine($"Cost: ${cost}");
-Console.WriteLine($"Tax: ${tax}");
-Console.WriteLine("===================================");
-Console.WriteLine($"Total estimate: ${totalEstimate}");
-Console.WriteLine("This estimate is valid for 30 days");
-Console.ReadLine();
+                for (int i = 0; i < numbers.Count; i++)
+                {
+                    Console.Write(numbers[i] + " ");
+                }
+
+                Console.WriteLine("]");
+            }
+
+            break;
+
+        case 'A':
+
+            Console.Write("Enter a number: ");
+
+            int addNumber = Convert.ToInt32(Console.ReadLine());
+
+            numbers.Add(addNumber);
+
+            Console.WriteLine($"{addNumber} added");
+
+            break;
+
+        case 'M':
+
+            if (numbers.Count == 0)
+            {
+                Console.WriteLine("Unable to calculate mean - no data");
+            }
+            else
+            {
+                int sum = 0;
+
+                for (int i = 0; i < numbers.Count; i++)
+                {
+                    sum += numbers[i];
+                }
+
+                double mean = (double)sum / numbers.Count;
+
+                Console.WriteLine($"Mean = {mean}");
+            }
+
+            break;
+
+        case 'S':
+
+            if (numbers.Count == 0)
+            {
+                Console.WriteLine("Unable to determine smallest number");
+            }
+            else
+            {
+                int smallest = numbers[0];
+
+                for (int i = 1; i < numbers.Count; i++)
+                {
+                    if (numbers[i] < smallest)
+                    {
+                        smallest = numbers[i];
+                    }
+                }
+
+                Console.WriteLine($"Smallest number = {smallest}");
+            }
+
+            break;
+
+        case 'L':
+
+            if (numbers.Count == 0)
+            {
+                Console.WriteLine("Unable to determine largest number");
+            }
+            else
+            {
+                int largest = numbers[0];
+
+                for (int i = 1; i < numbers.Count; i++)
+                {
+                    if (numbers[i] > largest)
+                    {
+                        largest = numbers[i];
+                    }
+                }
+
+                Console.WriteLine($"Largest number = {largest}");
+            }
+
+            break;
+
+        case 'F':
+
+            if (numbers.Count == 0)
+            {
+                Console.WriteLine("The list is empty");
+            }
+            else
+            {
+                Console.Write("Enter number to find: ");
+
+                int target = Convert.ToInt32(Console.ReadLine());
+
+                bool found = false;
+
+                for (int i = 0; i < numbers.Count; i++)
+                {
+                    if (numbers[i] == target)
+                    {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (found)
+                {
+                    Console.WriteLine($"{target} was found");
+                }
+                else
+                {
+                    Console.WriteLine($"{target} was NOT found");
+                }
+            }
+
+            break;
+
+        case 'C':
+
+            numbers.Clear();
+
+            Console.WriteLine("List cleared");
+
+            break;
+
+        case 'Q':
+
+            Console.WriteLine("Goodbye...");
+            break;
+
+        default:
+
+            Console.WriteLine("Unknown selection, please try again");
+
+            break;
+    }
+
+    if (choice != 'Q')
+    {
+        Console.WriteLine("\nPress any key to continue...");
+        Console.ReadKey();
+    }
+
+} while (choice != 'Q');
